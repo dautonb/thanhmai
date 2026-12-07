@@ -27,7 +27,12 @@ jobs:
       # Toàn bộ khóa bí mật + nội dung nhân vật lấy từ Settings > Secrets (repo public không lộ gì)
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       CHAT_ID: ${{ secrets.CHAT_ID }}
-      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      # Chọn model KHÔNG cần sửa code: Settings > Secrets and variables > Actions > tab Variables.
+      # LLM_MODELS = "model-chính,model-dự-phòng" (để trống = mặc định trong bot.py).
+      # Muốn đổi ngay khi bot đang chạy thì nhắn /model trên Telegram.
+      LLM_MODELS: ${{ vars.LLM_MODELS }}
+      LLM_EXTRA_BODY: ${{ vars.LLM_EXTRA_BODY }}   # (tuỳ chọn) JSON tham số riêng từng model
       STATE_REPO: ${{ secrets.STATE_REPO }}
       STATE_REPO_TOKEN: ${{ secrets.STATE_REPO_TOKEN }}
       SYSTEM_PROMPT: ${{ secrets.SYSTEM_PROMPT }}
