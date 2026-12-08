@@ -78,7 +78,7 @@ def parse_extra_body(raw):
 # Chuỗi model: model đầu là model chính, các model sau là dự phòng (lỗi HTTP / timeout / trả lời vô nghĩa
 # thì tự chuyển sang model kế tiếp). Đổi bằng biến LLM_MODELS (cách nhau bằng dấu phẩy)
 # hoặc lệnh /model ngay trên Telegram (không cần sửa code).
-DEFAULT_MODELS = ["mistralai/mistral-large-4-1t-a52b", "moonshotai/kimi-k3.1-pro"]
+DEFAULT_MODELS = ["moonshotai/kimi-k3.1-pro"]
 MODEL_ID_PATTERN = re.compile(r"^[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-:]+$")   # dạng "nhà-cung-cấp/tên-model"
 LLM_MODELS = [m for m in re.split(r"[,\s]+", env("LLM_MODELS")) if MODEL_ID_PATTERN.match(m)] or DEFAULT_MODELS
 LLM_MAX_TOKENS = int(env("LLM_MAX_TOKENS", "2048"))   # Model có bước suy nghĩ tốn token cho phần nghĩ -> để dư
